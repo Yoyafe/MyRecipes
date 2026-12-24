@@ -27,6 +27,7 @@
     }
 
     * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
 
     body {
       font-family: 'Rubik', Arial, sans-serif;
@@ -34,6 +35,7 @@
       color: var(--text-main);
       margin: 0;
       padding: 20px;
+      padding-bottom: 80px;
       line-height: 1.6;
     }
 
@@ -87,7 +89,7 @@
       padding: 16px;
       margin-bottom: 24px;
       display: grid;
-      grid-template-columns: 2fr 1fr 1fr;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
       gap: 12px;
       box-shadow: 0 2px 8px rgba(111, 69, 24, 0.06);
     }
@@ -113,8 +115,8 @@
       background: var(--bg-card);
       border: 1px solid var(--border-soft);
       border-radius: 16px;
-      padding: 24px;
-      margin-bottom: 28px;
+      padding: 18px;
+      margin-bottom: 16px;
       box-shadow: 0 4px 16px rgba(111, 69, 24, 0.08);
     }
 
@@ -125,9 +127,22 @@
       flex-wrap: wrap;
       gap: 10px;
       border-bottom: 2px solid var(--accent);
-      padding-bottom: 12px;
-      margin-bottom: 20px;
+      padding-bottom: 8px;
+      margin-bottom: 12px;
     }
+
+    .recipe-title-row { display: flex; align-items: center; gap: 10px; }
+
+    .select-for-list {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      cursor: pointer;
+      user-select: none;
+    }
+    .select-for-list input { width: 18px; height: 18px; cursor: pointer; }
 
     .recipe-title {
       font-size: 1.85rem;
@@ -153,7 +168,7 @@
     .recipe-body {
       display: grid;
       grid-template-columns: 1fr 1.6fr;
-      gap: 24px;
+      gap: 14px;
       align-items: start;
     }
 
@@ -161,53 +176,52 @@
       background: var(--bg-ingredients);
       border: 2px solid #E9D5B7;
       border-radius: 12px;
-      padding: 20px;
+      padding: 14px;
     }
 
     .ingredients-box h3 {
-      margin: 0 0 12px;
+      margin: 0 0 8px;
       color: var(--primary-dark);
       font-size: 1.35rem;
       border-bottom: 1px solid #E2C799;
-      padding-bottom: 6px;
+      padding-bottom: 4px;
     }
 
     .ingredients-text {
       font-size: 1.25rem;
-      line-height: 1.9;
+      line-height: 1.5;
       font-weight: 500;
       white-space: pre-wrap;
       margin: 0;
     }
 
-    .sauce-title { margin-top: 18px !important; font-size: 1.2rem !important; }
+    .sauce-title { margin-top: 10px !important; font-size: 1.2rem !important; }
 
     .instructions-box {
       background: #FFFFFF;
       border: 1px solid var(--border-soft);
       border-radius: 12px;
-      padding: 22px 24px;
-      min-height: 220px;
+      padding: 14px 16px;
     }
 
     .instructions-box h3 {
-      margin: 0 0 12px;
+      margin: 0 0 8px;
       color: var(--primary-dark);
       font-size: 1.35rem;
       border-bottom: 1px solid var(--border-soft);
-      padding-bottom: 6px;
+      padding-bottom: 4px;
     }
 
     .instructions-text {
       font-size: 1.18rem;
-      line-height: 1.95;
+      line-height: 1.55;
       white-space: pre-wrap;
       margin: 0;
     }
 
     .note-box {
-      margin-top: 18px;
-      padding: 12px 16px;
+      margin-top: 10px;
+      padding: 10px 14px;
       background: #F4F1DE;
       border-right: 4px solid var(--primary);
       border-radius: 6px;
@@ -217,14 +231,16 @@
 
     .card-actions {
       display: flex;
-      gap: 10px;
-      margin-top: 20px;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
       border-top: 1px solid var(--border-soft);
-      padding-top: 14px;
+      padding-top: 10px;
     }
 
     .card-actions button {
       flex: 1;
+      min-width: 110px;
       padding: 9px;
       border: none;
       border-radius: 8px;
@@ -237,6 +253,7 @@
     .btn-pdf { background-color: #607d8b; }
     .btn-edit { background-color: #d97706; }
     .btn-delete { background-color: #dc2626; }
+    .btn-cook { background-color: #2e7d32; }
 
     /* טופס הוספה/עריכה */
     .form-box {
@@ -284,9 +301,132 @@
 
     .status-msg { text-align: center; font-size: 1.2rem; color: var(--primary-dark); padding: 30px; }
 
+    /* === רשימת קניות === */
+    .shopping-bar {
+      position: fixed;
+      bottom: 0;
+      right: 0;
+      left: 0;
+      background: var(--primary-dark);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding: 12px 16px;
+      box-shadow: 0 -4px 14px rgba(0,0,0,0.2);
+      z-index: 500;
+    }
+    .shopping-bar span { font-weight: 600; }
+    .shopping-bar button {
+      border: none;
+      border-radius: 20px;
+      padding: 8px 18px;
+      font-family: 'Rubik', sans-serif;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .shopping-bar .btn-whatsapp { background: #25D366; color: white; }
+    .shopping-bar .btn-clear-list { background: transparent; color: white; border: 1px solid white; }
+
+    /* === מצב בישול === */
+    .cooking-overlay {
+      position: fixed;
+      inset: 0;
+      background: var(--bg-page);
+      z-index: 900;
+      display: flex;
+      flex-direction: column;
+      padding: 20px;
+    }
+    .cooking-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      border-bottom: 2px solid var(--accent);
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+    }
+    .cooking-top h2 { margin: 0; color: var(--primary-dark); font-size: 1.6rem; }
+    .cooking-close {
+      background: #9e9e9e;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-family: 'Rubik', sans-serif;
+      font-weight: 600;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .cooking-step-counter {
+      text-align: center;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+    .cooking-step-text {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: 1.8rem;
+      line-height: 1.6;
+      white-space: pre-wrap;
+      padding: 10px;
+      overflow-y: auto;
+    }
+    .cooking-nav {
+      display: flex;
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .cooking-nav button {
+      flex: 1;
+      padding: 16px;
+      border: none;
+      border-radius: 12px;
+      background: var(--primary);
+      color: white;
+      font-family: 'Rubik', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .cooking-nav button:disabled { opacity: 0.4; cursor: default; }
+    .cooking-toggle-ing {
+      margin-top: 12px;
+      width: 100%;
+      background: transparent;
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 10px;
+      font-family: 'Rubik', sans-serif;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+    .cooking-ingredients-panel {
+      margin-top: 10px;
+      background: var(--bg-ingredients);
+      border: 2px solid #E9D5B7;
+      border-radius: 12px;
+      padding: 14px;
+      max-height: 30vh;
+      overflow-y: auto;
+      white-space: pre-wrap;
+      font-size: 1.1rem;
+    }
+    .cooking-ingredients-panel h4 { margin: 0 0 6px; color: var(--primary-dark); }
+
     @media (max-width: 768px) {
       .controls, .recipe-body, .form-row { grid-template-columns: 1fr; }
       .ingredients-text { font-size: 1.22rem; }
+      .card-actions button { flex: 1 1 45%; }
+      .cooking-step-text { font-size: 1.4rem; }
     }
   </style>
 </head>
@@ -312,6 +452,9 @@
     <select id="filterPesach" onchange="filterRecipes()">
       <option value="">כל השנה</option>
       <option value="TRUE">כשר לפסח בלבד</option>
+    </select>
+    <select id="filterKind" onchange="filterRecipes()">
+      <option value="">כל סוגי המנה</option>
     </select>
   </div>
 
@@ -377,11 +520,39 @@
   </div>
 </div>
 
+<div class="shopping-bar" id="shoppingBar" hidden>
+  <span id="shoppingCount"></span>
+  <button class="btn-whatsapp" onclick="sendShoppingListToWhatsapp()">שליחה לוואטסאפ 🟢</button>
+  <button class="btn-clear-list" onclick="clearShoppingList()">ניקוי בחירה</button>
+</div>
+
+<div class="cooking-overlay" id="cookingOverlay" hidden>
+  <div class="cooking-top">
+    <h2 id="cookingTitle"></h2>
+    <button class="cooking-close" onclick="exitCookingMode()">✖ סגירה</button>
+  </div>
+  <div class="cooking-step-counter" id="cookingCounter"></div>
+  <div class="cooking-step-text" id="cookingStepText"></div>
+  <div class="cooking-nav">
+    <button id="cookingPrevBtn" onclick="cookingStep(-1)">⟵ הקודם</button>
+    <button id="cookingNextBtn" onclick="cookingStep(1)">הבא ⟶</button>
+  </div>
+  <button class="cooking-toggle-ing" onclick="toggleCookingIngredients()">הצג / הסתר מצרכים</button>
+  <div class="cooking-ingredients-panel" id="cookingIngredientsPanel" hidden></div>
+</div>
+
 <script>
   const API_URL = 'https://script.google.com/macros/s/AKfycbxfHlbwDHzxAvlKmmawGfjX7YwLR72ia8AzKtIxHbNP1aPjj41PgoePpszETJC9lZ1s/exec';
 
   let allRecipes = [];
   let editingRowId = null;
+  let editingSnapshot = null;       // תמונת מצב של המתכון בזמן תחילת העריכה — לבדיקת התנגשויות
+  let selectedForList = new Set();  // rowId-ים שנבחרו לרשימת הקניות
+
+  // --- מצב בישול ---
+  let cookingSteps = [];
+  let cookingIndex = 0;
+  let cookingRecipe = null;
 
   window.onload = loadRecipes;
 
@@ -390,10 +561,19 @@
     try {
       const res = await fetch(API_URL);
       allRecipes = await res.json();
+      populateKindFilter();
       filterRecipes();
     } catch (err) {
       listDiv.innerHTML = "<div class='status-msg' style='color:#c62828;'>שגיאה בטעינת הנתונים: " + err.message + "</div>";
     }
+  }
+
+  function populateKindFilter() {
+    const sel = document.getElementById('filterKind');
+    const current = sel.value;
+    const kinds = [...new Set(allRecipes.map(r => (r.kind || "").trim()).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'he'));
+    sel.innerHTML = '<option value="">כל סוגי המנה</option>' + kinds.map(k => `<option value="${k}">${k}</option>`).join('');
+    if (kinds.includes(current)) sel.value = current;
   }
 
   function renderStars(mark) {
@@ -401,18 +581,28 @@
     return (!isNaN(n) && n >= 1 && n <= 5) ? "⭐".repeat(n) : (mark || "");
   }
 
+  function recipeSnapshot(r) {
+    // שדות שאפשר לערוך — משמש להשוואת "האם מישהו שינה את זה בינתיים"
+    return JSON.stringify({
+      name: r.name, kind: r.kind, type: r.type, pesha: r.pesha, mark: r.mark,
+      materials: r.materials, sauceMaterials: r.sauceMaterials, howToDo: r.howToDo, note: r.note
+    });
+  }
+
   function filterRecipes() {
     const query = document.getElementById('searchQuery').value.toLowerCase().trim();
     const type = document.getElementById('filterType').value;
     const pesach = document.getElementById('filterPesach').value;
+    const kind = document.getElementById('filterKind').value;
     const words = query ? query.split(/\s+/) : [];
 
     const filtered = allRecipes.filter(r => {
-      const text = (r.name + " " + r.materials + " " + r.kind + " " + r.type).toLowerCase();
+      const text = (r.name + " " + r.materials + " " + r.kind + " " + r.type + " " + (r.howToDo || "")).toLowerCase();
       const matchQuery = words.every(w => text.includes(w));
       const matchType = !type || r.type === type;
       const matchPesach = !pesach || (pesach === "TRUE" && String(r.pesha).toUpperCase() === "TRUE");
-      return matchQuery && matchType && matchPesach;
+      const matchKind = !kind || r.kind === kind;
+      return matchQuery && matchType && matchPesach && matchKind;
     });
 
     const container = document.getElementById('recipesList');
@@ -424,7 +614,13 @@
     container.innerHTML = filtered.map(r => `
       <article class="recipe-card">
         <div class="recipe-header">
-          <h2 class="recipe-title">${r.name}</h2>
+          <div class="recipe-title-row">
+            <label class="select-for-list" title="הוסף לרשימת קניות">
+              <input type="checkbox" ${selectedForList.has(r.rowId) ? "checked" : ""} onchange="toggleSelectForList(${r.rowId})">
+              🛒
+            </label>
+            <h2 class="recipe-title">${r.name}</h2>
+          </div>
           <div class="badges">
             ${r.kind ? `<span class="badge badge-kind">${r.kind}</span>` : ""}
             ${r.type ? `<span class="badge badge-type">${r.type}</span>` : ""}
@@ -451,6 +647,7 @@
         </div>
 
         <div class="card-actions">
+          <button class="btn-cook" onclick="startCookingMode(${r.rowId})">מצב בישול 👨‍🍳</button>
           <button class="btn-pdf" onclick="printRecipe(${r.rowId})">הדפסה / PDF 📄</button>
           <button class="btn-edit" onclick="editRecipe(${r.rowId})">עריכה ✎</button>
           <button class="btn-delete" onclick="deleteRecipe(${r.rowId})">מחיקה ✖</button>
@@ -458,6 +655,99 @@
       </article>
     `).join('');
   }
+
+  // ===== רשימת קניות =====
+
+  function toggleSelectForList(rowId) {
+    if (selectedForList.has(rowId)) selectedForList.delete(rowId);
+    else selectedForList.add(rowId);
+    updateShoppingBar();
+  }
+
+  function updateShoppingBar() {
+    const bar = document.getElementById('shoppingBar');
+    const count = selectedForList.size;
+    if (count === 0) {
+      bar.hidden = true;
+      return;
+    }
+    bar.hidden = false;
+    document.getElementById('shoppingCount').innerText = `${count} מתכונים נבחרו לרשימת קניות`;
+  }
+
+  function clearShoppingList() {
+    selectedForList.clear();
+    updateShoppingBar();
+    filterRecipes();
+  }
+
+  function sendShoppingListToWhatsapp() {
+    const chosen = allRecipes.filter(r => selectedForList.has(r.rowId));
+    if (chosen.length === 0) return;
+    let text = "רשימת קניות 🛒\n\n";
+    chosen.forEach(r => {
+      text += `*${r.name}*\n`;
+      if (r.materials) text += r.materials.trim() + "\n";
+      if (r.sauceMaterials) text += r.sauceMaterials.trim() + "\n";
+      text += "\n";
+    });
+    const url = "https://wa.me/?text=" + encodeURIComponent(text);
+    window.open(url, '_blank');
+  }
+
+  // ===== מצב בישול =====
+
+  function splitIntoSteps(howToDo) {
+    if (!howToDo) return ["אין שלבי הכנה רשומים."];
+    // קודם ננסה לפי שורות; אם יש רק שורה אחת ארוכה, נפצל לפי נקודות
+    let lines = howToDo.split(/\n+/).map(s => s.trim()).filter(Boolean);
+    if (lines.length <= 1) {
+      lines = howToDo.split(/(?<=[.!?])\s+/).map(s => s.trim()).filter(Boolean);
+    }
+    return lines.length ? lines : [howToDo];
+  }
+
+  function startCookingMode(rowId) {
+    const r = allRecipes.find(item => item.rowId === rowId);
+    if (!r) return;
+    cookingRecipe = r;
+    cookingSteps = splitIntoSteps(r.howToDo);
+    cookingIndex = 0;
+
+    document.getElementById('cookingTitle').innerText = r.name;
+    const ingPanel = document.getElementById('cookingIngredientsPanel');
+    ingPanel.innerHTML = `<h4>מצרכים</h4><div>${r.materials || "—"}</div>` +
+      (r.sauceMaterials ? `<h4 style="margin-top:10px;">חומרי רוטב</h4><div>${r.sauceMaterials}</div>` : "");
+    ingPanel.hidden = true;
+
+    renderCookingStep();
+    document.getElementById('cookingOverlay').hidden = false;
+  }
+
+  function renderCookingStep() {
+    document.getElementById('cookingCounter').innerText = `שלב ${cookingIndex + 1} מתוך ${cookingSteps.length}`;
+    document.getElementById('cookingStepText').innerText = cookingSteps[cookingIndex];
+    document.getElementById('cookingPrevBtn').disabled = cookingIndex === 0;
+    document.getElementById('cookingNextBtn').disabled = cookingIndex === cookingSteps.length - 1;
+  }
+
+  function cookingStep(delta) {
+    const next = cookingIndex + delta;
+    if (next < 0 || next >= cookingSteps.length) return;
+    cookingIndex = next;
+    renderCookingStep();
+  }
+
+  function toggleCookingIngredients() {
+    const panel = document.getElementById('cookingIngredientsPanel');
+    panel.hidden = !panel.hidden;
+  }
+
+  function exitCookingMode() {
+    document.getElementById('cookingOverlay').hidden = true;
+  }
+
+  // ===== טופס הוספה/עריכה =====
 
   function scrollToAddForm() {
     resetForm();
@@ -467,6 +757,7 @@
 
   function resetForm() {
     editingRowId = null;
+    editingSnapshot = null;
     document.getElementById('formTitle').innerText = "הוספת מתכון חדש";
     document.getElementById('saveBtn').innerText = "שמור מתכון לגיליון";
     document.getElementById('cancelBtn').style.display = "none";
@@ -480,6 +771,7 @@
     const r = allRecipes.find(item => item.rowId === rowId);
     if (!r) return;
     editingRowId = rowId;
+    editingSnapshot = recipeSnapshot(r);
     document.getElementById('formTitle').innerText = "עריכת מתכון: " + r.name;
     document.getElementById('saveBtn').innerText = "עדכן מתכון קיים";
     document.getElementById('cancelBtn').style.display = "block";
@@ -512,6 +804,29 @@
       howToDo: document.getElementById('newHowToDo').value,
       note: document.getElementById('newNote').value
     };
+
+    // בדיקת התנגשות: אם זו עריכה, נוודא שאף אחד אחר לא שינה את השורה הזו בינתיים
+    if (editingRowId) {
+      try {
+        const freshRes = await fetch(API_URL);
+        const freshData = await freshRes.json();
+        const freshRow = freshData.find(item => item.rowId === editingRowId);
+        if (freshRow && recipeSnapshot(freshRow) !== editingSnapshot) {
+          const proceed = confirm(
+            "שים לב: נראה שהמתכון הזה עודכן על-ידי מישהו אחר מאז שפתחת אותו לעריכה.\n" +
+            "לחץ אישור כדי לשמור את הגרסה שלך בכל זאת (תחליף את השינוי האחר),\n" +
+            "או ביטול כדי לטעון מחדש את הגרסה העדכנית."
+          );
+          if (!proceed) {
+            await loadRecipes();
+            resetForm();
+            return;
+          }
+        }
+      } catch (e) {
+        // אם בדיקת ההתנגשות נכשלה (למשל בעיית רשת), ממשיכים בכל זאת בשמירה הרגילה
+      }
+    }
 
     const payload = editingRowId
       ? { action: 'update', rowId: editingRowId, recipe }
@@ -547,6 +862,7 @@
       });
       const data = await res.json();
       alert(data.message || "נמחק!");
+      selectedForList.delete(rowId);
       await loadRecipes();
     } catch (err) {
       alert("שגיאה במחיקה: " + err.message);
